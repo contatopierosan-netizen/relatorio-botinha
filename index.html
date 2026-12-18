@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Botinha Lanches · Relatório de anúncios</title>
-<meta name="claude:search" content="Relatório de resultados de anúncios do Botinha Lanches para a semana de 07 a 13 de dezembro de 2026. Mostra faturamento, valor investido, retorno, compras, ticket médio e o desempenho dia a dia em gráficos interativos. Visual escuro de app financeiro, pensado para celular.">
+<meta name="claude:search" content="Relatório de resultados de anúncios do Botinha Lanches para a semana de 14 a 18 de dezembro de 2026. Mostra faturamento, valor investido, retorno, compras, ticket médio e o desempenho dia a dia em gráficos interativos. Visual escuro de app financeiro, pensado para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +60,7 @@ button{font:inherit;color:inherit}
 .seg button{appearance:none;border:0;background:transparent;color:var(--mu);font-size:13px;font-weight:600;padding:9px 6px;border-radius:10px;cursor:pointer;min-height:40px}
 .seg button.on{background:rgba(225,55,44,.16);color:var(--tx);box-shadow:inset 0 0 0 1px rgba(225,55,44,.45)}
 .seg button:focus-visible,.bc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:180px;margin-top:16px}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:180px;margin-top:16px}
 .bc{appearance:none;border:0;background:transparent;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:0;-webkit-tap-highlight-color:transparent}
 .bv{font-size:10px;font-weight:700;color:var(--mu);white-space:nowrap}
 .bc.sel .bv{color:var(--tx)}
@@ -104,7 +104,7 @@ button{font:inherit;color:inherit}
 <main class="app">
   <div class="period rv">
     <span class="pico"><i></i></span>
-    <div><p class="pl">Período analisado</p><p class="pd">07 a 13 de dezembro de 2026</p></div>
+    <div><p class="pl">Período analisado</p><p class="pd">14 a 18 de dezembro de 2026</p></div>
   </div>
 
   <div class="acc rv">
@@ -155,18 +155,15 @@ button{font:inherit;color:inherit}
 <script>
 {
 const CAMP = [
-  {tipo: 'vendas', investido: 397.38, compras: 77, faturamento: 3778.00},
-  {tipo: 'vendas', investido: 40.53, compras: 5, faturamento: 398.00}
+  {tipo: 'vendas', investido: 298.12, compras: 28, faturamento: 1088.00}
 ];
-const ACUM = 4176.00;
+const ACUM = 5264.00;
 const DIAS = [
-  {data: '2026-12-07', investido: 35.04, compras: 1, faturamento: 77},
-  {data: '2026-12-08', investido: 5.49, compras: 1, faturamento: 48},
-  {data: '2026-12-09', investido: 53.98, compras: 7, faturamento: 407},
-  {data: '2026-12-10', investido: 26.95, compras: 7, faturamento: 267},
-  {data: '2026-12-11', investido: 100.37, compras: 23, faturamento: 1214},
-  {data: '2026-12-12', investido: 99.90, compras: 14, faturamento: 901},
-  {data: '2026-12-13', investido: 116.20, compras: 29, faturamento: 1262}
+  {data: '2026-12-14', investido: 87.43, compras: 11, faturamento: 391},
+  {data: '2026-12-15', investido: 8.03, compras: 0, faturamento: 0},
+  {data: '2026-12-16', investido: 27.22, compras: 5, faturamento: 191},
+  {data: '2026-12-17', investido: 110.74, compras: 6, faturamento: 245},
+  {data: '2026-12-18', investido: 64.70, compras: 6, faturamento: 261}
 ];
 DIAS.forEach((r) => { r.roas = r.investido ? Math.round(r.faturamento / r.investido * 100) / 100 : null; });
 
