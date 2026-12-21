@@ -45,7 +45,11 @@ button{font:inherit;color:inherit}
 .rbar span{display:block;height:100%;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .rleg{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:var(--mu)}
 .rleg b{color:var(--tx);font-weight:700;margin-left:4px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.three .mini{padding:11px 12px}.three .mv{font-size:clamp(14px,4.2vw,18px)}
+.hsub{font-size:12.5px;color:var(--mu);margin-top:6px}
+.wk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);font-weight:700;margin-top:20px}
+.wk+.rbar{margin-top:10px}
 .mini{background:var(--s2);border-radius:16px;padding:12px 14px}
 .mv{font-size:19px;font-weight:700;letter-spacing:-.025em;margin-top:6px;white-space:nowrap}
 .ms{font-size:11.5px;color:var(--mu2);margin-top:2px}
@@ -107,20 +111,17 @@ button{font:inherit;color:inherit}
     <div><p class="pl">Período analisado</p><p class="pd">14 a 20 de dezembro de 2026</p></div>
   </div>
 
-  <div class="acc rv">
-    <span class="accico">Σ</span>
-    <div><p class="accl">Faturamento total acumulado</p><p class="accs">Todas as campanhas, desde o início</p></div>
-    <span class="accv" id="acc"></span>
-  </div>
-
   <section class="hero rv">
-    <p class="k"><span class="d g"></span>Faturamento com anúncios</p>
+    <p class="k"><span class="d g"></span>Faturamento total acumulado</p>
     <p class="big" id="fat"></p>
+    <p class="hsub">Todas as campanhas, desde o início</p>
+    <p class="wk">Nesta semana</p>
     <div class="rbar"><span id="ra" style="background:var(--bl);width:0"></span><span id="rb" style="background:var(--gr);width:0"></span></div>
     <div class="rleg"><span>Investiu<b id="li"></b></span><span>Faturou<b id="lf"></b></span></div>
-    <div class="two">
-      <div class="mini"><p class="k"><span class="d b"></span>Investido</p><p class="mv" id="inv"></p><p class="ms">Total em anúncios</p></div>
-      <div class="mini"><p class="k"><span class="d o"></span>Retorno</p><p class="mv" id="roas" style="color:var(--roi)"></p><p class="ms">Sobre o valor investido</p></div>
+    <div class="three">
+      <div class="mini"><p class="k"><span class="d g"></span>Faturamento</p><p class="mv" id="fatw" style="color:var(--grs)"></p></div>
+      <div class="mini"><p class="k"><span class="d b"></span>Investido</p><p class="mv" id="inv" style="color:var(--bls)"></p></div>
+      <div class="mini"><p class="k"><span class="d o"></span>Retorno</p><p class="mv" id="roas" style="color:var(--roi)"></p></div>
     </div>
   </section>
 
@@ -191,7 +192,7 @@ const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) 
 
 const setC = (id, v, f) => { const e = $(id); e.dataset.count = v; e.dataset.fmt = f; e.textContent = FMT[f](0); };
 const FMT = {brl: (x) => brl.format(x), int: (x) => int.format(Math.round(x)), x: (x) => dec2.format(x) + 'x'};
-setC('acc', ACUM, 'brl'); setC('inv', T.investido, 'brl'); setC('roas', T.roas, 'x');
+setC('fatw', T.faturamento, 'brl'); setC('inv', T.investido, 'brl'); setC('roas', T.roas, 'x');
 setC('compras', T.compras, 'int'); setC('ticket', T.ticket, 'brl'); setC('li', T.investido, 'brl'); setC('lf', T.faturamento, 'brl');
 
 function money(e, v) {
@@ -213,7 +214,7 @@ function count(e, v, f, dur) {
 }
 const tot = T.faturamento + T.investido;
 function revealHero() {
-  count($('fat'), T.faturamento, 'money', 1400);
+  count($('fat'), ACUM, 'money', 1400);
   $('ra').style.width = (T.investido / tot * 100) + '%';
   $('rb').style.width = (T.faturamento / tot * 100) + '%';
 }
