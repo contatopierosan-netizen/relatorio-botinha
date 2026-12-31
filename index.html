@@ -47,6 +47,8 @@ button{font:inherit;color:inherit}
 .rleg b{color:var(--tx);font-weight:700;margin-left:4px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .three .mini{padding:11px 12px}.three .mv{font-size:clamp(14px,4.2vw,18px)}
+.mon{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--s2)}
+.mon b{font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 .hsub{font-size:12.5px;color:var(--mu);margin-top:6px}
 .wk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);font-weight:700;margin-top:20px}
 .wk+.rbar{margin-top:10px}
@@ -115,6 +117,7 @@ button{font:inherit;color:inherit}
     <p class="k"><span class="d g"></span>Faturamento total acumulado</p>
     <p class="big" id="fat"></p>
     <p class="hsub">Todas as campanhas, desde o início</p>
+    <div class="mon"><p class="k"><span class="d b"></span>Total investido em dezembro</p><b id="invm" style="color:var(--bls)"></b></div>
     <p class="wk">Nesta semana</p>
     <div class="rbar"><span id="ra" style="background:var(--bl);width:0"></span><span id="rb" style="background:var(--gr);width:0"></span></div>
     <div class="rleg"><span>Investiu<b id="li"></b></span><span>Faturou<b id="lf"></b></span></div>
@@ -159,6 +162,7 @@ const CAMP = [
   {tipo: 'vendas', investido: 200.91, compras: 76, faturamento: 4110.00}
 ];
 const ACUM = 13134.00;
+const INVM = 1472.76;
 const DIAS = [
   {data: '2026-12-21', investido: 46.42, compras: 9, faturamento: 555},
   {data: '2026-12-22', investido: 0, compras: 1, faturamento: 54},
@@ -196,7 +200,7 @@ const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) 
 
 const setC = (id, v, f) => { const e = $(id); e.dataset.count = v; e.dataset.fmt = f; e.textContent = FMT[f](0); };
 const FMT = {brl: (x) => brl.format(x), int: (x) => int.format(Math.round(x)), x: (x) => dec2.format(x) + 'x'};
-setC('fatw', T.faturamento, 'brl'); setC('inv', T.investido, 'brl'); setC('roas', T.roas, 'x');
+setC('fatw', T.faturamento, 'brl'); setC('invm', INVM, 'brl'); setC('inv', T.investido, 'brl'); setC('roas', T.roas, 'x');
 setC('compras', T.compras, 'int'); setC('ticket', T.ticket, 'brl'); setC('li', T.investido, 'brl'); setC('lf', T.faturamento, 'brl');
 
 function money(e, v) {
