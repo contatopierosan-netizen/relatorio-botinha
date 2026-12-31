@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Botinha Lanches · Relatório de anúncios</title>
-<meta name="claude:search" content="Relatório de resultados de anúncios do Botinha Lanches para a semana de 14 a 20 de dezembro de 2026. Mostra faturamento, valor investido, retorno, compras, ticket médio e o desempenho dia a dia em gráficos interativos. Visual escuro de app financeiro, pensado para celular.">
+<meta name="claude:search" content="Relatório de resultados de anúncios do Botinha Lanches para a semana de 21 a 31 de dezembro de 2026. Mostra faturamento, valor investido, retorno, compras, ticket médio e o desempenho dia a dia em gráficos interativos. Visual escuro de app financeiro, pensado para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -64,13 +64,13 @@ button{font:inherit;color:inherit}
 .seg button{appearance:none;border:0;background:transparent;color:var(--mu);font-size:13px;font-weight:600;padding:9px 6px;border-radius:10px;cursor:pointer;min-height:40px}
 .seg button.on{background:rgba(225,55,44,.16);color:var(--tx);box-shadow:inset 0 0 0 1px rgba(225,55,44,.45)}
 .seg button:focus-visible,.bc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:180px;margin-top:16px}
+.bars{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;align-items:end;height:180px;margin-top:16px}
 .bc{appearance:none;border:0;background:transparent;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:0;-webkit-tap-highlight-color:transparent}
-.bv{font-size:10px;font-weight:700;color:var(--mu);white-space:nowrap}
+.bv{font-size:8.5px;letter-spacing:-.02em;font-weight:700;color:var(--mu);white-space:nowrap}
 .bc.sel .bv{color:var(--tx)}
 .bt{width:100%;flex:1;display:flex;align-items:flex-end}
 .bb{width:100%;border-radius:8px 8px 4px 4px;background:var(--s3);transition:height .7s cubic-bezier(.2,.8,.2,1),background .2s}
-.bl{font-size:11px;color:var(--mu);font-weight:600}
+.bl{font-size:10px;color:var(--mu);font-weight:600}
 .day{margin-top:14px;background:var(--s2);border-radius:16px;padding:14px}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .dt{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
@@ -108,7 +108,7 @@ button{font:inherit;color:inherit}
 <main class="app">
   <div class="period rv">
     <span class="pico"><i></i></span>
-    <div><p class="pl">Período analisado</p><p class="pd">14 a 20 de dezembro de 2026</p></div>
+    <div><p class="pl">Período analisado</p><p class="pd">21 a 31 de dezembro de 2026</p></div>
   </div>
 
   <section class="hero rv">
@@ -156,17 +156,21 @@ button{font:inherit;color:inherit}
 <script>
 {
 const CAMP = [
-  {tipo: 'vendas', investido: 515.45, compras: 98, faturamento: 4848.00}
+  {tipo: 'vendas', investido: 200.91, compras: 76, faturamento: 4110.00}
 ];
-const ACUM = 9024.00;
+const ACUM = 13134.00;
 const DIAS = [
-  {data: '2026-12-14', investido: 87.43, compras: 11, faturamento: 391},
-  {data: '2026-12-15', investido: 8.03, compras: 0, faturamento: 0},
-  {data: '2026-12-16', investido: 27.22, compras: 5, faturamento: 191},
-  {data: '2026-12-17', investido: 110.81, compras: 6, faturamento: 245},
-  {data: '2026-12-18', investido: 105.78, compras: 29, faturamento: 1327},
-  {data: '2026-12-19', investido: 87.95, compras: 21, faturamento: 1184},
-  {data: '2026-12-20', investido: 88.23, compras: 26, faturamento: 1510}
+  {data: '2026-12-21', investido: 46.42, compras: 9, faturamento: 555},
+  {data: '2026-12-22', investido: 0, compras: 1, faturamento: 54},
+  {data: '2026-12-23', investido: 0, compras: 1, faturamento: 76},
+  {data: '2026-12-24', investido: 0, compras: 0, faturamento: 0},
+  {data: '2026-12-25', investido: 0, compras: 1, faturamento: 91},
+  {data: '2026-12-26', investido: 26.36, compras: 13, faturamento: 682},
+  {data: '2026-12-27', investido: 43.48, compras: 20, faturamento: 1074},
+  {data: '2026-12-28', investido: 25.28, compras: 9, faturamento: 424},
+  {data: '2026-12-29', investido: 27.81, compras: 12, faturamento: 572},
+  {data: '2026-12-30', investido: 30.4, compras: 9, faturamento: 498},
+  {data: '2026-12-31', investido: 1.16, compras: 1, faturamento: 84}
 ];
 DIAS.forEach((r) => { r.roas = r.investido ? Math.round(r.faturamento / r.investido * 100) / 100 : null; });
 
@@ -238,7 +242,7 @@ function drawBars() {
     requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.height = bh; }));
     if (sel) bar.style.background = m === 'investido' ? 'linear-gradient(180deg,var(--bls),var(--bl))' : m === 'compras' ? 'linear-gradient(180deg,#f5f5f7,#a1a1aa)' : 'linear-gradient(180deg,var(--grs),var(--gr))';
     const t = el('span', 'bt'); t.append(bar);
-    b.append(el('span', 'bv', short(m, r[m])), t, el('span', 'bl', WS[dt.getUTCDay()]));
+    b.append(el('span', 'bv', short(m, r[m])), t, el('span', 'bl', String(dt.getUTCDate())));
     b.setAttribute('aria-label', WD[dt.getUTCDay()] + ': ' + FM[m](r[m]));
     b.addEventListener('click', () => { UI.day = r.data; drawBars(); drawDay(); });
     box.append(b);
